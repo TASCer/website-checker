@@ -20,7 +20,7 @@ def check(driver, site: str) -> tuple[str, str]:
     :param site: url
     :return: area rental percentage, LPS rental percentage
     """
-    # TODO ESTING GETTING TITLE FROM LIMESURVEY PAGE/APP. NEED INSTALLED IN TEST!!!!
+    # TODO TESTING GETTING TITLE FROM LIMESURVEY PAGE/APP. NEED INSTALLED IN TEST!!!!
     # try:
     #     driver.get(f"{site}/hoa")
     #     survey_link_location = driver.find_element(By.ID, "middlebox")
