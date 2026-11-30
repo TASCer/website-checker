@@ -19,7 +19,7 @@ load_dotenv()
 logger: Logger = logging.getLogger(__name__)
 
 
-email_reciever: list[str] = [
+email_receiver: list[str] = [
     "todd@tascs.test"
 ]  # json.loads(os.environ["EMAIL_RECIPIENTS"])
 email_sender: str = os.environ["EMAIL_FROM"]
@@ -36,7 +36,7 @@ def send_mail(subject: str, attachment_path: Path | None) -> None:
     :param attachment_path: path to file, defaults to None
     """
     sender_email: str = email_sender
-    receiver_email: list[str] = email_reciever
+    receiver_email: list[str] = email_receiver
 
     msg: MIMEMultipart = MIMEMultipart("alternative")
     msg["Subject"] = f"{subject}"
@@ -93,7 +93,7 @@ def send_mail(subject: str, attachment_path: Path | None) -> None:
             #     server.login(email_user, email_password)
             # except smtplib.SMTPAuthenticationError:
             #     logger.exception("email not sent: ")
-            server.sendmail(email_sender, email_reciever, msg.as_string())
+            server.sendmail(email_sender, email_receiver, msg.as_string())
 
     except smtplib.SMTPException as err:
         logger.error(f"{err}")
